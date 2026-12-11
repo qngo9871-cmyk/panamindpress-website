@@ -42,6 +42,11 @@ press. Keep copyright footer as "Pana Mind Press", never a personal name.
 ## Instructions for Claude Code
 At the end of every session, update this Current State section to reflect progress.
 
+## Current State (2026-12-11)
+- 13th book: Quinn Path, "Until It's Right: Six Weeks in Vietnam with My Father". Card after Dubbo. Payhip FoY4A $4.99, Books2Read qzKn8O. Amazon link TODO when the Kindle ASIN is live.
+- BOOK DETAIL POP-UP (Q asked for the Amazon description on click, "professional and compelling"): every card has an id (cover filename slug, e.g. #until-its-right), an "About this book" button, and a hidden `<div class="blurb">` holding the description (copied from the Payhip page, which matches Amazon; Payhip's "What you get"/Kindle lines removed). Clicking the cover, title or button opens `<dialog id="book-dialog">`: cover + price + buy on the left, line label, title, subtitle, byline, first paragraph as a large hook, the rest in body type, lines ending ":" as small labels, "• " lines as a list. Deep link: panamindpress.com/#<slug> opens that book; Back closes it. NEW BOOK = also add its blurb div (paste the Amazon description) or the pop-up is empty.
+- Testing locally: the http->https redirect script at the top of index.html breaks localhost; test on a copy with that line removed.
+
 ## Current State (2026-11-26)
 - 11th book added: Quinn Path, "One Bag to Burma" (novel). Moved 11-26 (Q) to sit right after Notes from the Cushion at the end of the Contemplative Nonfiction line, with the other Quinn Path books, not in Fiction. Cover covers/one-bag-to-burma.jpg (776x1200, from Dewi's 1600x2560 ebook cover). Payhip product ucaCj at US$4.99 (= Kindle). Amazon ASIN B0GXCS44M5. Formats line shows a "New" tag instead of a rating.
 - 12th book added 2026-11-28: Quinn Path, "Can You Do Dubbo Monday?: An Optometrist's Travels Around Australia" (travel novel). Card placed right after One Bag to Burma (end of Contemplative Nonfiction line, with the Quinn Path books). Cover covers/can-you-do-dubbo-monday.jpg (776x1200 from Dewi's v2 1600x2560 ebook cover). Payhip cIHFC US$4.99 (= Kindle). Books2Read e0pKAE. Kindle ASIN B0H6BV9Y87 (live 11-28), Amazon link added to the "also" line 11-29.

@@ -38,6 +38,56 @@
   .app .shots{flex:1 1 100%;display:flex;gap:.75rem;justify-content:center;}
   .app .shots img{width:calc((100% - 1.5rem)/3);max-width:150px;height:auto;aspect-ratio:460/999;object-fit:cover;border-radius:10px;box-shadow:0 1px 1px rgba(40,34,24,.10),0 6px 16px rgba(40,34,24,.14);}
   @media (max-width:640px){ .app{flex-direction:column;align-items:center;text-align:center;flex-basis:100%;} .app .buy{align-self:stretch;text-align:center;} .app .meta,.app .shots{flex:none;width:100%;} }
+  /* ---- book detail dialog ---- */
+  .book .cover{cursor:pointer;}
+  .book h3{cursor:pointer;}
+  .book .about-link{align-self:flex-start;background:none;border:0;padding:0;margin:-.2rem 0 .9rem;font-family:var(--sans);font-size:.64rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);cursor:pointer;border-bottom:1px solid var(--rule);padding-bottom:2px;transition:color .15s,border-color .15s;}
+  .book .about-link::after{content:" \2192";letter-spacing:0;}
+  .book .about-link:hover,.book .about-link:focus-visible{color:var(--ink);border-color:var(--ink);outline:none;}
+  body:has(dialog[open]){overflow:hidden;}
+  #book-dialog{--accent:var(--accent-nonfiction);margin:auto;width:min(1040px,calc(100vw - 3rem));max-height:calc(100vh - 3rem);padding:0;border:0;border-radius:6px;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(20,18,9,.35),0 2px 6px rgba(20,18,9,.12);overflow:hidden;}
+  #book-dialog[open]{display:flex;animation:bd-in .32s cubic-bezier(.2,.8,.2,1);}
+  #book-dialog::backdrop{background:rgba(20,18,9,.55);backdrop-filter:blur(4px);animation:bd-fade .32s ease;}
+  @keyframes bd-in{from{opacity:0;transform:translateY(14px) scale(.985);}to{opacity:1;transform:none;}}
+  @keyframes bd-fade{from{opacity:0;}to{opacity:1;}}
+  #book-dialog .bd-close{position:absolute;top:.9rem;right:.9rem;z-index:2;width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--rule);background:rgba(247,244,238,.92);color:var(--ink-soft);font-size:1.35rem;line-height:1;cursor:pointer;transition:background .15s,color .15s;}
+  #book-dialog .bd-close:hover{background:var(--ink);color:var(--paper);}
+  #book-dialog .bd-grid{display:grid;grid-template-columns:minmax(220px,330px) 1fr;width:100%;max-height:calc(100vh - 3rem);overflow:hidden;}
+  #book-dialog .bd-side{background:var(--paper-2);border-right:1px solid var(--rule);padding:2.6rem 2.2rem;display:flex;flex-direction:column;align-items:stretch;overflow-y:auto;}
+  #book-dialog .bd-side img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:2px;box-shadow:0 2px 3px rgba(40,34,24,.12),0 22px 44px rgba(40,34,24,.26);}
+  #book-dialog .bd-formats{font-family:var(--sans);font-size:.74rem;color:var(--ink-soft);text-align:center;margin:1.6rem 0 .9rem;line-height:1.6;}
+  #book-dialog .bd-formats .rating{color:var(--accent-fiction);white-space:nowrap;}
+  #book-dialog .bd-buy{display:block;text-align:center;font-family:var(--sans);font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;background:var(--ink);color:var(--paper);padding:.95rem 1rem;transition:background .15s;}
+  #book-dialog .bd-buy:hover{background:var(--ink-soft);}
+  #book-dialog .bd-note{font-family:var(--sans);font-size:.66rem;color:var(--ink-faint);text-align:center;margin:.6rem 0 0;line-height:1.5;opacity:.85;}
+  #book-dialog .bd-also{font-family:var(--sans);font-size:.7rem;line-height:1.6;color:var(--ink-faint);text-align:center;margin:.9rem 0 0;}
+  #book-dialog .bd-also a{color:var(--ink-soft);text-underline-offset:2px;}
+  #book-dialog .bd-main{padding:3.2rem 3.6rem 3.4rem;overflow-y:auto;}
+  #book-dialog .bd-line{font-family:var(--sans);font-size:.66rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:1.1rem;display:flex;align-items:center;gap:.7rem;}
+  #book-dialog .bd-line::before{content:"";width:22px;height:1px;background:var(--accent);}
+  #book-dialog h2{font-family:var(--display);font-optical-sizing:auto;font-weight:400;font-size:clamp(1.9rem,3.4vw,2.7rem);line-height:1.06;letter-spacing:-.015em;margin-bottom:.6rem;padding-right:2rem;}
+  #book-dialog .bd-sub{font-style:italic;font-size:1.18rem;line-height:1.4;color:var(--ink-soft);margin-bottom:1rem;}
+  #book-dialog .bd-byline{font-family:var(--sans);font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);}
+  #book-dialog .bd-byline a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule);}
+  #book-dialog .bd-rule{width:56px;height:0;border-top:1px solid var(--accent);margin:1.9rem 0 2rem;}
+  #book-dialog .bd-blurb{max-width:36em;font-size:1.07rem;line-height:1.72;color:var(--ink-soft);}
+  #book-dialog .bd-blurb p{margin:0 0 1.05em;}
+  #book-dialog .bd-blurb p.hook{font-family:var(--display);font-optical-sizing:auto;font-size:1.32rem;line-height:1.45;color:var(--ink);margin-bottom:1.3em;}
+  #book-dialog .bd-blurb p.label{font-family:var(--sans);font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:1.8em 0 .7em;}
+  #book-dialog .bd-blurb ul{list-style:none;margin:0 0 1.2em;padding:0;}
+  #book-dialog .bd-blurb li{position:relative;padding-left:1.4em;margin-bottom:.45em;}
+  #book-dialog .bd-blurb li::before{content:"";position:absolute;left:.2em;top:.72em;width:6px;height:6px;transform:rotate(45deg);background:var(--accent);opacity:.75;}
+  #book-dialog .bd-end{margin-top:2.2rem;padding-top:1.6rem;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem;}
+  #book-dialog .bd-end .bd-buy{display:inline-block;padding:.85rem 1.5rem;}
+  #book-dialog .bd-end span{font-family:var(--sans);font-size:.7rem;color:var(--ink-faint);}
+  @media (max-width:760px){
+    #book-dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;}
+    #book-dialog .bd-grid{display:block;overflow-y:auto;max-height:100dvh;}
+    #book-dialog .bd-side{border-right:0;border-bottom:1px solid var(--rule);padding:3.4rem 1.6rem 1.8rem;overflow:visible;}
+    #book-dialog .bd-side img{width:58%;margin:0 auto;}
+    #book-dialog .bd-main{padding:2rem 1.5rem 2.6rem;overflow:visible;}
+    #book-dialog .bd-end{justify-content:center;text-align:center;}
+  }
 </style>
 </head>
 <body>
@@ -79,100 +129,116 @@
       <div class="line-intro nf">Contemplative Nonfiction</div>
       <div class="books">
 
-        <article class="book">
+        <article class="book" id="forty-three-days">
           <div class="cover"><img src="covers/forty-three-days.jpg" alt="Cover of Forty-Three Days of Fire"></div>
           <div class="meta">
             <h3>Forty-Three Days of Fire</h3>
             <p class="sub">A Journey Into the Hidden Universe</p>
+            <button class="about-link" type="button">About this book</button>
             <p class="byline">By <a href="https://quinnpath.org/" target="_blank" rel="noopener">Quinn Path</a></p>
             <p class="formats">Kindle $8.99 &middot; Hardcover &middot; Paperback &nbsp; <span class="rating">&#9733; 4.6 (31)</span></p>
             <a class="buy buy-direct" href="https://payhip.com/b/cx0Rg" target="_blank" rel="noopener">Buy the ebook &middot; $5.99</a>
             <p class="also">Or buy from <a href="https://www.amazon.com/Forty-Three-Days-Fire-Journey-Universe-ebook/dp/B0FL7WWPM6/" target="_blank" rel="noopener">Amazon</a> &middot; <a href="https://books2read.com/u/mZy6PB" target="_blank" rel="noopener">Apple Books, Kobo &amp; more</a></p>
+            <div class="blurb" hidden><p class="hook">What began as a casual conversation with a fellow meditator in Australia led to the most extraordinary journey of consciousness ever documented.</p><p>When David mentioned seeing "nimitta" during meditation, the author recognized something impossible—the luminous phenomena from 2,500-year-old Buddhist texts that were supposed to be extinct, dismissed as religious mythology.</p><p>Unable to resist experiencing these states himself, he tracked down David's teacher—a Burmese master preserving secret knowledge passed down for twenty-five centuries. What happened next defied everything he thought he knew about human consciousness.</p><p>This raw diary chronicles 43 days of complete transformation that shattered the boundaries between ancient wisdom and modern reality. Written in real-time, it documents x-ray vision revealing internal organs through closed eyelids, consciousness projection allowing travel to distant locations, and astral experiences in realms beyond physical reality.</p><p>Guided by masters who've guarded these techniques for millennia, the author discovered capabilities that most neuroscientists would consider impossible. Each day brought new revelations about human potential most of us never realize we possess—and the profound inner transformation that accessing these abilities demands.</p><p>Like Yogananda's Autobiography of a Yogi, this book reveals that extraordinary capabilities in ancient texts aren't mythology—they're a forgotten science of consciousness waiting to be rediscovered.</p><p>A profound account of what happens when someone ordinary encounters the extraordinary depths of their own mind.</p></div>
           </div>
         </article>
 
-        <article class="book">
+        <article class="book" id="between-sets">
           <div class="cover"><img src="covers/between-sets.jpg" alt="Cover of Between Sets"></div>
           <div class="meta">
             <h3>Between Sets</h3>
             <p class="sub">A Mindfulness Practice for Surfers</p>
+            <button class="about-link" type="button">About this book</button>
             <p class="byline">By <a href="https://quinnpath.org/" target="_blank" rel="noopener">Quinn Path</a></p>
             <p class="formats">Kindle $3.99 &middot; Paperback</p>
             <a class="buy buy-direct" href="https://payhip.com/b/jR45K" target="_blank" rel="noopener">Buy the ebook &middot; $3.99</a>
             <p class="also">Or buy from <a href="https://www.amazon.com/Between-Sets-Mindfulness-Practice-Surfers-ebook/dp/B0GJN4K6V7/" target="_blank" rel="noopener">Amazon</a> &middot; <a href="https://books2read.com/u/meY2zz" target="_blank" rel="noopener">Apple Books, Kobo &amp; more</a></p>
+            <div class="blurb" hidden><p class="hook">Most of surfing is not spent riding waves.</p><p>It happens in the waiting.</p><p>Beyond the break, time stretches. The body rests. The mind moves between anticipation, fear, excitement, boredom, and distraction. With no screens, no noise, and nowhere else to go, these states appear clearly and without disguise.</p><p>Between Sets is a mindfulness practice written specifically for surfers.</p><p>In the water, emotions are immediate and intensified. Fear, hope, impatience, and exhilaration rise and fall in plain view, making the ocean a natural training ground for attention—without techniques, beliefs, or performance psychology.</p><p>Rather than trying to control the mind, this book works with direct experience. Through short reflections and simple practices, it invites surfers to stay present during moments that cannot be rushed.</p><p>What is learned between sets does not stay there.</p><p>The same habits of attention appear in daily life—in traffic, at work, in relationships, and in periods of uncertainty. By becoming familiar with strong feeling and stillness in the ocean, surfers develop a steadier, less reactive way of meeting everyday life.</p><p>This is not a guide to surfing better.</p><p>It is not a motivational program.</p><p>It is an invitation to notice what is already happening — and to carry that quality of attention beyond the water.</p></div>
           </div>
         </article>
 
-        <article class="book">
+        <article class="book" id="learning-to-pay-attention">
           <div class="cover"><img src="covers/learning-to-pay-attention.jpg" alt="Cover of Learning to Pay Attention"></div>
           <div class="meta">
             <h3>Learning to Pay Attention</h3>
             <p class="sub">A Short Introduction to Meditation</p>
+            <button class="about-link" type="button">About this book</button>
             <p class="byline">By <a href="https://quinnpath.org/" target="_blank" rel="noopener">Quinn Path</a></p>
             <p class="formats">Kindle $4.99 &middot; Paperback &nbsp; <span class="rating">&#9733; 5.0 (1)</span></p>
             <a class="buy buy-direct" href="https://payhip.com/b/87ByN" target="_blank" rel="noopener">Buy the ebook &middot; $3.99</a>
             <p class="also">Or buy from <a href="https://www.amazon.com/Learning-Pay-Attention-Introduction-Meditation-ebook/dp/B0GH15PF7P/" target="_blank" rel="noopener">Amazon</a> &middot; <a href="https://books2read.com/u/bOLLWJ" target="_blank" rel="noopener">Apple Books, Kobo &amp; more</a></p>
+            <div class="blurb" hidden><p class="hook">Meditation isn't about silencing your mind. It's about noticing it.</p><p>Learning to Pay Attention is a short, practical guide for anyone who wants to understand meditation without committing to long sits, routines, or beliefs.</p><p>Instead of trying to calm the mind or control thoughts, this book focuses on attention—how it moves, how it gets pulled away, and how it naturally returns when it's noticed. Meditation begins there.</p><p>Each chapter introduces one simple idea and a brief practice you can try in everyday life. You might notice one breath, the feeling of standing, the moment before speaking, or what it feels like when nothing seems to be happening at all. These small moments are enough to train attention without effort.</p><p>This book is for beginners who feel unsure about meditation, as well as for readers who have tried before and felt they were doing it wrong. It avoids spiritual language and therapeutic promises, offering instead a clear, grounded way to see what's already happening.</p><p>Learning to Pay Attention doesn't ask you to improve yourself. It helps you recognize attention as it already works—and to see how that recognition quietly changes how you relate to thoughts, reactions, and daily life.</p></div>
           </div>
         </article>
 
-        <article class="book">
+        <article class="book" id="morning-coffee">
           <div class="cover"><img src="covers/morning-coffee.jpg" alt="Cover of Morning Coffee"></div>
           <div class="meta">
             <h3>Morning Coffee</h3>
             <p class="sub">The Simple Daily Practice That Transforms Emotional Overwhelm into Spiritual Freedom</p>
+            <button class="about-link" type="button">About this book</button>
             <p class="byline">By <a href="https://quinnpath.org/" target="_blank" rel="noopener">Quinn Path</a></p>
             <p class="formats">Kindle $8.99 &middot; Hardcover &middot; Paperback &nbsp; <span class="rating">&#9733; 5.0 (2)</span><br><span class="langs">Also in &#20013;&#25991; &middot; &#26085;&#26412;&#35486; &middot; Fran&ccedil;ais &middot; Espa&ntilde;ol &middot; Deutsch</span></p>
             <a class="buy buy-direct" href="https://payhip.com/b/ePg9v" target="_blank" rel="noopener">Buy the ebook &middot; $4.99</a>
             <p class="also">Or buy from <a href="https://www.amazon.com/Morning-Coffee-Transforms-Emotional-Overwhelm-ebook/dp/B0GDLV9SWP/" target="_blank" rel="noopener">Amazon</a> &middot; <a href="https://books2read.com/u/bWwa9Y" target="_blank" rel="noopener">Apple Books, Kobo &amp; more</a></p>
+            <div class="blurb" hidden><p class="hook">Morning Coffee is a practical guide to understanding your inner life as it actually unfolds—through emotions, decisions, relationships, and everyday moments of pressure and uncertainty.</p><p>Rather than treating emotions as problems to eliminate, this book shows how feelings such as anxiety, anger, sadness, excitement, and fear function as meaningful signals. Each emotional response carries information about values, boundaries, unmet needs, and direction. When read skillfully, these signals become guides rather than obstacles.</p><p>Through clear explanations, real-world examples, and reflective frameworks, Morning Coffee helps readers slow down and examine their internal responses with clarity and honesty. Everyday situations—workplace stress, difficult conversations, conflicting desires, and life decisions—are explored as opportunities for insight rather than sources of confusion.</p><p>The book introduces simple but powerful tools for reflection, including methods for navigating emotional conflict, aligning choices with values, and understanding the deeper messages behind reactive states. These practices are designed to be used in ordinary life, not idealized conditions, making the work accessible and immediately applicable.</p><p>Written in a calm, grounded voice, Morning Coffee is for readers who want to make wiser decisions, relate more skillfully to their emotions, and live with greater integrity and self-understanding. It does not promise quick fixes or emotional control. Instead, it offers a way of listening—carefully and intelligently—to what your inner world has been communicating all along.</p></div>
           </div>
         </article>
 
-        <article class="book">
+        <article class="book" id="notes-from-the-cushion">
           <div class="cover"><img src="covers/notes-from-the-cushion.jpg" alt="Cover of Notes from the Cushion and the Kitchen Table"></div>
           <div class="meta">
             <h3>Notes from the Cushion and the Kitchen Table</h3>
             <p class="sub">Insights from a Contemplative Life</p>
+            <button class="about-link" type="button">About this book</button>
             <p class="byline">By <a href="https://quinnpath.org/" target="_blank" rel="noopener">Quinn Path</a></p>
             <p class="formats">Kindle $4.99 &middot; Paperback $13.99 &nbsp; <span class="rating">&#9733; 5.0 (1)</span></p>
             <a class="buy buy-direct" href="https://payhip.com/b/GEh1T" target="_blank" rel="noopener">Buy the ebook &middot; $4.99</a>
             <p class="also">Or buy from <a href="https://www.amazon.com/Notes-Cushion-Kitchen-Table-Contemplative-ebook/dp/B0H41K45WH/" target="_blank" rel="noopener">Amazon</a> &middot; <a href="https://books2read.com/u/3LWgy1" target="_blank" rel="noopener">Apple Books, Kobo &amp; more</a></p>
+            <div class="blurb" hidden><p class="hook">A small book came home from a Burmese monastery in a traveller's bag. Twelve years later it is still there — and these essays are what carrying it produced.</p><p>Notes from the Cushion and the Kitchen Table is a collection of contemplative essays about the part of the spiritual life almost no one writes about: the rest of the day. Not the retreat. Not the breakthrough on the cushion. The email that lands at the wrong moment. The neighbour's lawnmower. The favour done with a hidden invoice quietly attached. The person you decided about years ago and never really saw again.</p><p>Across sixteen essays — moving from a forest monastery in Myanmar to a suburban front garden — Quinn Path follows the plain, unflattering teachings of Burmese meditation master Sayadaw U Tejaniya into ordinary life and, more often than not, watches himself fail to live them. A frog crosses the drinking water at three in the morning and dismantles a lifelong idea of clean and unclean. A gecko clicks through the dark and becomes the monastery's smallest teacher. A missed wave ruins a whole surf session, and then a whole dinner. The result is a quiet, honest, frequently funny education in the small ways the mind fools itself.</p><p>This is mindfulness writing for readers tired of five-step methods and manufactured serenity. There are no programs here, no stages, no promises of transformation — only the patient work of noticing, and the slow honesty that comes from doing it badly for years. If you love the contemplative memoir of Anne Lamott, Pema Chödrön, Cheryl Strayed, or Sarah Manguso, you will feel at home in these pages.</p><p>For anyone who has ever told themselves I've let it go — and quietly suspected they hadn't.</p></div>
           </div>
         </article>
 
-        <article class="book">
+        <article class="book" id="one-bag-to-burma">
           <div class="cover"><img src="covers/one-bag-to-burma.jpg" alt="Cover of One Bag to Burma"></div>
           <div class="meta">
             <h3>One Bag to Burma</h3>
             <p class="sub">A Traveller&rsquo;s Tale of Monks, Monasteries and an Unlikely Friendship</p>
+            <button class="about-link" type="button">About this book</button>
             <p class="byline">By <a href="https://quinnpath.org/" target="_blank" rel="noopener">Quinn Path</a></p>
             <p class="formats">Kindle $4.99 &middot; Paperback &nbsp; <span class="rating">New</span></p>
             <a class="buy buy-direct" href="https://payhip.com/b/ucaCj" target="_blank" rel="noopener">Buy the ebook &middot; $4.99</a>
             <p class="also">Or buy from <a href="https://www.amazon.com/dp/B0GXCS44M5/" target="_blank" rel="noopener">Amazon</a> &middot; <a href="https://books2read.com/u/lKZA2q" target="_blank" rel="noopener">Apple Books, Kobo &amp; more</a></p>
+            <div class="blurb" hidden><p class="hook">He arrived in Yangon with one small bag, three weeks of internet Burmese and a plan: find a quiet monastery, sit very still, and get somewhere.</p><p>Myanmar had other ideas.</p><p>At a forest monastery in the south, seven hundred monks walk past him in the dark as if he were a pillar. At a family retreat outside Yangon, the neighbours play the same love song seven times a night, a gecko clicks above his bed, and five silent strangers at his breakfast table keep sliding the palm sugar towards him. One of them, a restless man in a wide straw hat who cannot sit still for thirty minutes, has already bought the bus tickets for what comes next.</p><p>His name is Myo. He has done this retreat three times and got nowhere, and he does not seem to mind. Together they climb temples at dawn on the plain of Bagan, lose a hat to a monkey on the spirit mountain of Popa, watch a monk wash the face of the Buddha in Mandalay and set off fireworks badly on a beach on the Bay of Bengal. Two years later the traveller comes back for a harder retreat in a forest in Mon State, and finds out who he has been leaning on all along.</p><p>One Bag to Burma is a novel drawn from two real journeys through Myanmar before the country closed its doors. It is about monks and monasteries, about a country that feeds strangers without asking why they came, and about a friendship that started at a table where no one was allowed to speak.</p><p>For readers of travel writing, quiet literary fiction, and anyone who has ever been looked after by someone they underestimated.</p></div>
           </div>
         </article>
 
-        <article class="book">
+        <article class="book" id="can-you-do-dubbo-monday">
           <div class="cover"><img src="covers/can-you-do-dubbo-monday.jpg" alt="Cover of Can You Do Dubbo Monday?"></div>
           <div class="meta">
             <h3>Can You Do Dubbo Monday?</h3>
             <p class="sub">An Optometrist&rsquo;s Travels Around Australia</p>
+            <button class="about-link" type="button">About this book</button>
             <p class="byline">By <a href="https://quinnpath.org/" target="_blank" rel="noopener">Quinn Path</a></p>
             <p class="formats">Kindle $4.99 &middot; Paperback &nbsp; <span class="rating">New</span></p>
             <a class="buy buy-direct" href="https://payhip.com/b/cIHFC" target="_blank" rel="noopener">Buy the ebook &middot; $4.99</a>
             <p class="also">Or buy from <a href="https://www.amazon.com/dp/B0H6BV9Y87/" target="_blank" rel="noopener">Amazon</a> &middot; <a href="https://books2read.com/u/e0pKAE" target="_blank" rel="noopener">Apple Books, Kobo &amp; more</a></p>
+            <div class="blurb" hidden><p class="hook">For six years he tested eyes in a shopping centre in Melbourne, in a room with no window, next to a food court. Then a voice on the phone asked him a question.</p><p>“Can you do Dubbo Monday?”</p><p>The voice belonged to Sharon at the locum agency, and for years afterwards she sent him wherever an optometrist was needed: to country towns and outback communities, to cattle stations, coal ports and surf breaks, from the red dust of Port Hedland to the rainforest of the Daintree.</p><p>On the way he rides a hired bike past the hippos in Dubbo, shares a town with several hundred Elvises, falls over a bronze pig in Adelaide and runs for his life under the tail of a hundred-metre dragon in Bendigo. He tests a station’s worth of ringers in a kitchen with no curtains, takes three planes before take-off into Arnhem Land, hides behind a bush from a cassowary and is assessed, briefly, by a wild pig. And in every town, as he leaves the testing room, a patient stretches out both arms and says, “Where’s the door?”</p><p>He laughs every time, as if it’s the first time.</p><p>A warm, funny traveller’s tale of a country seen one eye test at a time, from the author of <em>One Bag to Burma</em>.</p></div>
           </div>
         </article>
 
         <!-- TODO Until It's Right: add the Amazon link to the "also" line once the Kindle ASIN is live -->
-        <article class="book">
+        <article class="book" id="until-its-right">
           <div class="cover"><img src="covers/until-its-right.jpg" alt="Cover of Until It's Right"></div>
           <div class="meta">
             <h3>Until It&rsquo;s Right</h3>
             <p class="sub">Six Weeks in Vietnam with My Father</p>
+            <button class="about-link" type="button">About this book</button>
             <p class="byline">By <a href="https://quinnpath.org/" target="_blank" rel="noopener">Quinn Path</a></p>
             <p class="formats">Kindle $4.99 &middot; Paperback &nbsp; <span class="rating">New</span></p>
             <a class="buy buy-direct" href="https://payhip.com/b/FoY4A" target="_blank" rel="noopener">Buy the ebook &middot; $4.99</a>
             <p class="also">Or buy from <a href="https://books2read.com/u/qzKn8O" target="_blank" rel="noopener">Apple Books, Kobo &amp; more</a></p>
+            <div class="blurb" hidden><p class="hook">My father checks the passports at every door, fills a plastic bag from the hotel buffet “for later,” and sits down at a stranger’s wedding to order the fish. And he is going home to Hanoi for Tết, the Lunar New Year, with a suitcase full of presents and a son who hasn’t yet learned to walk at his speed.</p><p>Then the son travels on without him, through the temples of Cambodia and the mountains of Laos, carrying his father’s money belt and a fish soup recipe written on a bus ticket.</p><p>A warm, funny and quietly moving story of a father, a son and six weeks in Vietnam, Cambodia and Laos, from the author of <em>One Bag to Burma</em>.</p></div>
           </div>
         </article>
 
@@ -182,41 +248,47 @@
       <div class="line-intro bs">Buddhist Studies</div>
       <div class="books">
 
-        <article class="book">
+        <article class="book" id="dreaming-mind">
           <div class="cover"><img src="covers/dreaming-mind.jpg" alt="Cover of The Dreaming Mind"></div>
           <div class="meta">
             <h3>The Dreaming Mind</h3>
             <p class="sub">Buddhism&rsquo;s Wisdom on Dreams and the Nature of Reality</p>
+            <button class="about-link" type="button">About this book</button>
             <p class="byline">By <a href="https://www.amazon.com/author/quyenngo" target="_blank" rel="noopener">Quyen Ngo</a></p>
             <p class="formats">Kindle $7.99 &middot; Hardcover &middot; Paperback &nbsp; <span class="rating">&#9733; 5.0 (1)</span></p>
             <a class="buy buy-direct" href="https://payhip.com/b/nF2WO" target="_blank" rel="noopener">Buy the ebook &middot; $7.99</a>
             <p class="also">Or buy from <a href="https://www.amazon.com/Dreaming-Mind-Buddhisms-Wisdom-Reality-ebook/dp/B0GFSF5FHD/" target="_blank" rel="noopener">Amazon</a> &middot; <a href="https://books2read.com/u/ml0JoY" target="_blank" rel="noopener">Apple Books, Kobo &amp; more</a></p>
+            <div class="blurb" hidden><p class="hook">The Dreaming Mind offers a sustained examination of dreams in early Buddhist thought, situating them within broader teachings on perception, karma, and the construction of experience. Drawing on Pali canonical texts, commentarial sources, and later traditions, the book treats dreams not as marginal curiosities but as integral to Buddhist psychology.</p><p>Combining narrative presentation with analytical discussion, the work examines key dream accounts associated with the Buddha's life and early Buddhist communities, while also engaging contemporary perspectives on dreaming and consciousness.</p><p>Throughout, the emphasis remains on doctrinal coherence and psychological insight rather than speculative interpretation.</p><p>Accessible to general readers yet grounded in scholarship, The Dreaming Mind contributes to ongoing conversations in Buddhist studies, contemplative psychology, and the study of consciousness.</p></div>
           </div>
         </article>
 
-        <article class="book">
+        <article class="book" id="night-as-path">
           <div class="cover"><img src="covers/night-as-path.jpg" alt="Cover of The Night as Path"></div>
           <div class="meta">
             <h3>The Night as Path</h3>
             <p class="sub">Dreams, Illusion, and Recognition in Tibetan Buddhism</p>
+            <button class="about-link" type="button">About this book</button>
             <p class="byline">By <a href="https://www.amazon.com/author/quyenngo" target="_blank" rel="noopener">Quyen Ngo</a></p>
             <p class="formats">Kindle $7.99 &middot; Paperback</p>
             <a class="buy buy-direct" href="https://payhip.com/b/zjgF0" target="_blank" rel="noopener">Buy the ebook &middot; $7.99</a>
             <p class="also">Or buy from <a href="https://www.amazon.com/Night-Path-Illusion-Recognition-Buddhism-ebook/dp/B0GHFVTXZS/" target="_blank" rel="noopener">Amazon</a> &middot; <a href="https://books2read.com/u/47aKoA" target="_blank" rel="noopener">Apple Books, Kobo &amp; more</a></p>
+            <div class="blurb" hidden><p class="hook">Dreams are often approached as experiences to interpret or control.</p><p>Tibetan dream yoga treats them differently—as a place where the mind can learn how experience persuades.</p><p>The Night as Path explores dream practice not as a technique for lucidity or transformation, but as a disciplined inquiry into recognition, illusion, and restraint. Drawing on Tibetan Buddhist thought, the book examines how awareness arises within dreams, how it collapses, and how it matures when interference is withheld.</p><p>Rather than offering methods for manipulating dream content, the focus remains on conditions: ethical grounding, attentional stability, and the fragile moment when belief loosens. Dreams are treated as continuous with waking life, revealing not hidden meanings but the mechanics by which experience convinces.</p><p>Written for thoughtful practitioners and readers of Buddhist philosophy, The Night as Path approaches the night not as an escape, but as a terrain where the nature of experience can be seen more clearly.</p></div>
           </div>
         </article>
 
         <!-- TODO Way of Insight: add its Books2Read link to the "also" line once the D2D universal page exists -->
-        <article class="book">
+        <article class="book" id="way-of-insight">
           <div class="cover"><img src="covers/way-of-insight.jpg" alt="Cover of Way of Insight"></div>
           <div class="meta">
             <h3>Way of Insight</h3>
             <p class="sub">How to Meditate: A Step-by-Step Guide to Mindfulness, Concentration, and Insight Meditation, for Beginners and Beyond</p>
+            <button class="about-link" type="button">About this book</button>
             <p class="byline">By <a href="https://www.amazon.com/author/quyenngo" target="_blank" rel="noopener">Quyen Ngo</a></p>
             <p class="formats">Kindle $3.99 &middot; Paperback</p>
             <a class="buy buy-direct" href="https://payhip.com/b/SEnm9" target="_blank" rel="noopener">Buy the ebook &middot; $3.99</a>
             <p class="also">Or buy from <a href="https://www.amazon.com/dp/B0H656DTQJ/" target="_blank" rel="noopener">Amazon</a></p>
             <p class="also">Companion app: <a href="#apps">Way of Insight for iPhone</a></p>
+            <div class="blurb" hidden><p class="hook">Most books explain meditation. This one teaches it.</p><p>Almost everyone wants a quieter mind. Hardly anyone is ever shown, plainly and in order, how to build one. If you have ever looked up how to meditate and come away with vague advice, Way of Insight is the practical, start-to-finish answer: the actual practice, laid out in the exact sequence you need it, so you can sit down today and know precisely what to do.</p><p>Quyen Ngo has meditated since 1992 and trained under two Burmese Theravada masters in the forest monasteries of Myanmar. Here he distills almost three decades on the cushion into a single, followable method. He starts with why meditation is worth your time, then walks you stage by stage through the core meditation techniques:</p><ul><li>Loving-kindness (metta) meditation, the easiest way in, to calm and open the mind</li><li>Mindfulness of breathing (anapanasati) in five graded stages, so even a restless beginner can build genuine concentration</li><li>The five hindrances that quietly sabotage every meditator, and how to clear each one</li><li>Insight (vipassana) meditation, to see clearly and loosen the grip of stress, anxiety, and constant reactivity</li><li>Walking meditation, the nimitta, and the deeper stages of concentration</li><li>A complete, day-by-day program that assembles everything into a practice that fits your life</li></ul><p>No vague promises here, and no mysticism for its own sake. Just the patient, specific guidance you would get from a teacher across the interview table, with the repetition and detail that real practice requires. It works as meditation for beginners who want a trustworthy starting point, and as a deeper map for experienced practitioners ready to go further.</p><p>Whether you are sitting down for the very first time or have practiced for years, whether you want to reduce stress and anxiety, sharpen your focus, deepen compassion, or reach the insight at the heart of the Buddhist path, you will find a tested, structured road through mindfulness meditation in these pages, from your very first breath to clear, liberating insight. If you have valued Mindfulness in Plain English by Bhante Gunaratana, The Mind Illuminated, or the teachings of Joseph Goldstein and Thich Nhat Hanh, Way of Insight belongs on your shelf.</p><p>Includes a glossary of meditation terms and a guide to sources, for readers new to the tradition.</p><p>Begin where you are. The mind you train is the only one you will ever have.</p></div>
           </div>
         </article>
 
@@ -226,27 +298,31 @@
       <div class="line-intro fi">Fiction</div>
       <div class="books">
 
-        <article class="book">
+        <article class="book" id="the-recognition">
           <div class="cover"><img src="covers/the-recognition.jpg" alt="Cover of The Recognition"></div>
           <div class="meta">
             <h3>The Recognition</h3>
             <p class="sub">A Novel of Consciousness &amp; Transformation</p>
+            <button class="about-link" type="button">About this book</button>
             <p class="byline">By <a href="https://www.amazon.com/author/sagekane" target="_blank" rel="noopener">Sage Kane</a></p>
             <p class="formats">Kindle $4.99 &middot; Paperback &nbsp; <span class="rating">&#9733; 4.6 (26)</span></p>
             <a class="buy buy-direct" href="https://payhip.com/b/18rlI" target="_blank" rel="noopener">Buy the ebook &middot; $4.99</a>
             <p class="also">Or buy from <a href="https://www.amazon.com/Recognition-Novel-Consciousness-Transformation-ebook/dp/B0FRS8NFGR/" target="_blank" rel="noopener">Amazon</a> &middot; <a href="https://books2read.com/u/3ylpMe" target="_blank" rel="noopener">Apple Books, Kobo &amp; more</a></p>
+            <div class="blurb" hidden><p class="hook">When everything you've built your life on crumbles, awakening becomes possible.</p><p>Dr. Sarah Chen was Seattle's most respected consciousness researcher—until one devastating moment exposed her as a fraud. When graduate student Elena Martinez suffered a complete breakdown, desperately pleading for real help instead of academic theories, Sarah faced the crushing truth: she knew nothing about consciousness.</p><p>Humiliated before her colleagues, Sarah abandons everything for a radical gamble—a mysterious Myanmar monastery where Venerable Thura promises training that will either transform her completely or destroy her.</p><p>What unfolds defies reality itself. Through seven impossible levels of development—light generation, telepathy, time perception, energy healing, reality manipulation, dimensional communication, and ultimate recognition—Sarah discovers abilities that rewrite the laws of existence. But each breakthrough comes at a price: the systematic destruction of every identity and limitation she's ever clung to.</p><p>The monastery's brutal training reveals that consciousness isn't something we possess—we ARE consciousness itself, temporarily convinced of separation. Sarah's extraordinary abilities aren't supernatural—they're natural expressions of awareness freed from the prison of false identity.</p><p>But the ultimate test awaits: will she choose absolute liberation, or sacrifice her own awakening to serve others still trapped in illusion?</p><p>Part spiritual thriller, part consciousness adventure—this is what happens when breakdown becomes breakthrough.</p><p class="label">This Isn't Just Fiction</p><p>The Recognition bridges ancient Buddhist wisdom with cutting-edge consciousness research, revealing systematic practices that unlock human potential beyond imagination. Perfect for anyone ready to question the boundaries of what's possible.</p><p class="label">COMPARABLE TO BELOVED SPIRITUAL CLASSICS</p><ul><li>The transformational depth of The Alchemist</li><li>The consciousness exploration of The Celestine Prophecy</li><li>The practical wisdom of Way of the Peaceful Warrior</li><li>But with authentic monastery training and systematic ability development</li></ul><p class="label">Essential reading for</p><ul><li>Spiritual seekers hungry for authentic transformation</li><li>Anyone fascinated by consciousness and human potential</li><li>Readers who suspect there's more to reality than materialism admits</li><li>Those drawn to stories where crisis becomes breakthrough</li></ul><p>Warning: This book may permanently alter your understanding of consciousness, reality, and your own unlimited nature.</p><p>"The breakdown that feels like destruction may be a breakthrough in disguise."</p></div>
           </div>
         </article>
 
-        <article class="book">
+        <article class="book" id="blood-and-leaves">
           <div class="cover"><img src="covers/blood-and-leaves.jpg" alt="Cover of Blood &amp; Leaves"></div>
           <div class="meta">
             <h3>Blood &amp; Leaves</h3>
             <p class="sub">One Man&rsquo;s Fight Against Wildlife Trafficking</p>
+            <button class="about-link" type="button">About this book</button>
             <p class="byline">By <a href="https://www.amazon.com/author/sagekane" target="_blank" rel="noopener">Sage Kane</a></p>
             <p class="formats">Kindle $3.99 &middot; Paperback &nbsp; <span class="rating">&#9733; 5.0 (3)</span></p>
             <a class="buy buy-direct" href="https://payhip.com/b/SYjw4" target="_blank" rel="noopener">Buy the ebook &middot; $4.99</a>
             <p class="also">Or buy from <a href="https://www.amazon.com/Blood-Leaves-Fight-Against-WildlifeTrafficking-ebook/dp/B0GDG3GZ8J/" target="_blank" rel="noopener">Amazon</a> &middot; <a href="https://books2read.com/u/b69Xoy" target="_blank" rel="noopener">Apple Books, Kobo &amp; more</a></p>
+            <div class="blurb" hidden><p class="hook">A camera. A guide. A forest where silence is fatal.</p><p>Photojournalist David Chen travels to Sumatra to capture a rare story: wild orangutans on the edge of extinction. What he finds instead is a network of poachers, smugglers, and predators hidden beneath the forest canopy.</p><p>His guide, Rudi, knows the stakes. In this jungle, justice is slow — and not everyone gets out.</p><p>As they stumble upon a jungle clearing where orangutans huddle in filthy cages, eyes haunted by silent suffering, David is forced to decide: walk away with his photos, or stay and risk everything for a truth no one asked him to find.</p><p>Blood and Leaves is a tense, immersive literary thriller rooted in the brutal realities of wildlife trafficking and conservation. Quietly devastating and morally urgent, it's a story of complicity, courage, and what it means to bear witness — even when no one is listening.</p><p>He came to photograph orangutans.</p><p>He found something no one wanted seen.</p><p>For readers of John Vaillant, Delia Owens, and Barry Lopez.</p></div>
           </div>
         </article>
 
@@ -351,6 +427,68 @@
         .catch(function(){ btn.disabled = false; btn.textContent = 'Subscribe'; setMsg('Couldn’t reach the server. Please try again.', 'err'); });
     });
   }
+</script>
+
+<dialog id="book-dialog" aria-labelledby="bd-title">
+  <button class="bd-close" type="button" aria-label="Close">&times;</button>
+  <div class="bd-grid">
+    <aside class="bd-side">
+      <img class="bd-img" src="" alt="">
+      <p class="bd-formats"></p>
+      <a class="bd-buy" href="#" target="_blank" rel="noopener"></a>
+      <p class="bd-note">Instant EPUB download &middot; works on Kindle, Apple Books, Kobo &amp; all e-readers</p>
+      <div class="bd-also"></div>
+    </aside>
+    <article class="bd-main">
+      <p class="bd-line"></p>
+      <h2 id="bd-title"></h2>
+      <p class="bd-sub"></p>
+      <p class="bd-byline"></p>
+      <div class="bd-rule"></div>
+      <div class="bd-blurb"></div>
+      <div class="bd-end"><a class="bd-buy" href="#" target="_blank" rel="noopener"></a><span></span></div>
+    </article>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var dlg=document.getElementById('book-dialog'); if(!dlg||!dlg.showModal) return;
+  var q=function(sel){return dlg.querySelector(sel);};
+  var accents={nf:'var(--accent-nonfiction)',bs:'var(--accent-studies)',fi:'var(--accent-fiction)'};
+  var pushed=false;
+  function lineOf(card){var g=card.closest('.books'),p=g&&g.previousElementSibling;while(p&&!p.classList.contains('line-intro'))p=p.previousElementSibling;return p;}
+  function open(card,fromHash){
+    var t=function(sel){var e=card.querySelector(sel);return e?e.innerHTML:'';};
+    var img=card.querySelector('.cover img'), buy=card.querySelector('.buy-direct'), line=lineOf(card);
+    q('.bd-img').src=img.src; q('.bd-img').alt=img.alt;
+    q('#bd-title').innerHTML=t('h3'); q('.bd-sub').innerHTML=t('.sub'); q('.bd-byline').innerHTML=t('.byline');
+    q('.bd-formats').innerHTML=t('.formats'); q('.bd-blurb').innerHTML=t('.blurb');
+    q('.bd-line').textContent=line?line.textContent:'';
+    var key=line&&['nf','bs','fi'].find(function(k){return line.classList.contains(k);}); dlg.style.setProperty('--accent',accents[key]||accents.nf);
+    dlg.querySelectorAll('.bd-buy').forEach(function(a){a.href=buy.href;a.innerHTML=buy.innerHTML;});
+    q('.bd-end span').textContent='Instant download, direct from the press';
+    q('.bd-also').innerHTML=[].map.call(card.querySelectorAll('.also'),function(p){return '<p>'+p.innerHTML+'</p>';}).join('');
+    q('.bd-also').querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var h=a.getAttribute('href');if(pushed){pushed=false;history.replaceState(null,'',h);}dlg.close();history.replaceState(null,'',h);var el=document.querySelector(h);if(el)el.scrollIntoView({behavior:'smooth'});});});
+    if(!fromHash){history.pushState({book:card.id},'','#'+card.id);pushed=true;}
+    if(!dlg.open) dlg.showModal();
+    q('.bd-main').scrollTop=0; q('.bd-grid').scrollTop=0;
+  }
+  function close(){ if(!dlg.open) return; dlg.close(); }
+  dlg.addEventListener('close',function(){ if(pushed){pushed=false;history.back();} else if(/^#/.test(location.hash)&&document.getElementById(location.hash.slice(1))&&document.getElementById(location.hash.slice(1)).classList.contains('book')){history.replaceState(null,'',location.pathname+location.search);} });
+  q('.bd-close').addEventListener('click',close);
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) close(); });
+  document.querySelectorAll('article.book').forEach(function(card){
+    var go=function(e){e.preventDefault();open(card);};
+    card.querySelector('.cover').addEventListener('click',go);
+    card.querySelector('h3').addEventListener('click',go);
+    var b=card.querySelector('.about-link'); if(b) b.addEventListener('click',go);
+  });
+  function fromHash(){ var id=location.hash.slice(1), c=id&&document.getElementById(id);
+    if(c&&c.classList.contains('book')){ open(c,true); } else if(dlg.open){ pushed=false; dlg.close(); } }
+  window.addEventListener('popstate',function(){ pushed=false; fromHash(); });
+  fromHash();
+})();
 </script>
 
 </body>

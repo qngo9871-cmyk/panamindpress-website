@@ -139,6 +139,7 @@ PAGE = """<!DOCTYPE html>
         <div class="bp-blurb">{blurb}</div>
         <div class="bp-end"><a class="bp-buy" href="{buy_href}" target="_blank" rel="noopener">{buy_label}</a><span>Instant download, direct from the press</span></div>
         {sample}
+        {excerpt}
       </article>
     </div>
     <section class="bp-more">
@@ -205,6 +206,20 @@ def build():
         if b["slug"] in SAMPLE:
             sample = (f'<p class="bp-sample">Not sure yet? <a href="/#subscribe">Get the first three chapters free</a> '
                       f'when you join the Pana Mind Press list.</p>')
+        excerpt = ""
+        xf = ROOT / "excerpts" / f"{b['slug']}.json"
+        if xf.exists():
+            x = json.loads(xf.read_text())
+            if x["paras"]:
+                h = re.sub(r"\s*[—–]\s*", ": ", x["heading"])
+                if h.isupper():
+                    h = " ".join(w if w in ("I", "II", "III", "IV") else w.capitalize() if i == 0 or w.lower() not in ("a", "an", "the", "and", "of", "in", "to", "for", "on", "at", "or", "with") or i == len(h.split()) - 1 else w.lower() for i, w in enumerate(h.lower().split()))
+                    h = re.sub(r"(: )(\w)", lambda m: m.group(1) + m.group(2).upper(), h)
+                paras = "".join(f"<p>{esc(t)}</p>" for t in x["paras"])
+                excerpt = (f'<section class="bp-excerpt" id="read"><h2>Read the opening</h2>'
+                           f'<p class="bp-ex-head">{esc(h)}</p><div class="bp-ex-text">{paras}</div>'
+                           f'<p class="bp-ex-cont">Want to keep reading?</p>'
+                           f'<a class="bp-buy" href="{b["buy_href"]}" target="_blank" rel="noopener">{b["buy_label"]}</a></section>')
         others = [o for o in books if o["line"] == b["line"] and o["slug"] != b["slug"]]
         more = "".join(
             f'<a href="/books/{o["slug"]}/"><img src="/{o["cover"]}" alt="{esc(o["cover_alt"])}" loading="lazy">'
@@ -218,7 +233,7 @@ def build():
             slug=b["slug"], formats=b["formats"], buy_href=b["buy_href"], buy_label=b["buy_label"],
             also="".join(f"<p>{fix_links(p)}</p>" for p in b["also"]), trailer=trailer,
             title_html=b["title_html"], sub_html=b["sub_html"], blurb=fix_links(b["blurb"]),
-            sample=sample, more=more)
+            sample=sample, excerpt=excerpt, more=more)
         d = out_dir / b["slug"]
         d.mkdir(exist_ok=True)
         (d / "index.html").write_text(page)

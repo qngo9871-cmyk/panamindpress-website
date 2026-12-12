@@ -52,3 +52,10 @@
   .bp-end{justify-content:center;text-align:center;}
   .bp-more .row{grid-template-columns:repeat(2,1fr);}
 }
+.bp-excerpt{margin-top:3.2rem;padding-top:2.2rem;border-top:1px solid rgba(20,18,9,.15)}
+.bp-excerpt h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:1.7rem;margin:0 0 .2rem}
+.bp-ex-head{font-family:"Inter",sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint,#312e23);margin:0 0 1.4rem}
+.bp-ex-text p{margin:0 0 1rem;line-height:1.7}
+.bp-ex-text{position:relative}
+.bp-ex-text p:last-child{margin-bottom:0}
+.bp-ex-cont{font-style:italic;margin:1.8rem 0 .8rem}

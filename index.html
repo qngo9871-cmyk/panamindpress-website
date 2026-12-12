@@ -840,7 +840,7 @@
     <div class="wrap">
       <p class="eyebrow">From the Press</p>
       <h2>Start with a free sample</h2>
-      <p>Subscribe and get the Introduction and first two chapters of <a href="#learning-to-pay-attention"><em>Learning to Pay Attention</em></a>, a short, practical introduction to meditation, as a free PDF. After that, only occasional word on new titles. No noise.</p>
+      <p>Subscribe and get the first three chapters of <a href="#can-you-do-dubbo-monday"><em>Can You Do Dubbo Monday?</em></a>, a locum optometrist&rsquo;s funny, warm travels around Australia, as a free PDF. After that, only occasional word on new titles. No noise.</p>
       <form id="subscribe">
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
         <input type="email" name="email" placeholder="Your email address" aria-label="Email address" required>
@@ -883,7 +883,7 @@
         .then(function(r){ return r.json(); })
         .then(function(j){
           btn.disabled = false; btn.textContent = 'Send me the sample';
-          if (j.success) { sf.reset(); setMsg('', 'ok'); msg.innerHTML = 'You’re subscribed, thank you. <a href="free/learning-to-pay-attention-sample.pdf" target="_blank" rel="noopener" download>Download your free sample (PDF)</a>. A welcome note is on its way to your inbox.'; }
+          if (j.success) { sf.reset(); setMsg('', 'ok'); msg.innerHTML = 'You’re subscribed, thank you. <a href="free/can-you-do-dubbo-monday-sample.pdf" target="_blank" rel="noopener" download>Download your free sample (PDF)</a>. A welcome note is on its way to your inbox.'; }
           else { setMsg('Sorry, something went wrong. Please try again.', 'err'); }
         })
         .catch(function(){ btn.disabled = false; btn.textContent = 'Send me the sample'; setMsg('Couldn’t reach the server. Please try again.', 'err'); });

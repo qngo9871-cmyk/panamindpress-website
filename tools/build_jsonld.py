@@ -38,7 +38,7 @@ for m in re.finditer(r'<article class="book" id="([^"]+)"[^>]*>(.*?)</article>',
     if price:
         book["offers"] = {"@type": "Offer", "price": price.group(2), "priceCurrency": "USD",
                           "url": price.group(1), "availability": "https://schema.org/InStock"}
-    sameas = [a for a in re.findall(r'href="(https://www\.amazon\.com/[^"]*dp/[^"]+)"', b)]
+    sameas = [a for a in re.findall(r'href="(https://www\.amazon\.com/[^"]*dp/[^"]+|https://play\.google\.com/store/books/details\?id=[^"]+)"', b)]
     if sameas: book["sameAs"] = sameas
     books.append({k: v for k, v in book.items() if v})
 data = {"@context": "https://schema.org", "@graph": [

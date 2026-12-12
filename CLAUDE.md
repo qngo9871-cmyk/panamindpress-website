@@ -3,7 +3,7 @@
 Imprint website for Pana Mind Press. Static HTML/CSS site, published via GitHub
 Pages with a custom domain (CNAME). Books-first catalogue: presents titles
 grouped by publishing line, with author names as bylines that link OUT to each
-author's own home (Quinn Path -> quinnpath.org; Sage Kane / Quyen Ngo -> their
+author's own home (all three -> their Amazon author pages; quinnpath.org is being retired, Q 12-13; Sage Kane / Quyen Ngo -> their
 Amazon author pages). 
 
 ## Critical editorial rule

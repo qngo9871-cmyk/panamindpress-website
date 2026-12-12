@@ -39,6 +39,12 @@ press. Keep copyright footer as "Pana Mind Press", never a personal name.
 3. Add CNAME file containing the apex domain; set DNS A records to GitHub Pages
    (185.199.108-111.153) + www CNAME to <user>.github.io. Enforce HTTPS.
 
+## NEW BOOK CHECKLIST (Q 2026-12-13: automatic for every new book, no need to ask)
+1. Add the card to index.html (cover 776x1200 in covers/, blurb div, Payhip buy button, Amazon + Books2Read "also" line).
+2. `python3 tools/build_book_pages.py && python3 tools/build_jsonld.py` -> books/<slug>/ page (buy buttons, own title/description), sitemap, Google book data.
+3. Post the book's trailer Short on the Pana Mind Press YouTube channel; description includes "Buy the ebook: https://panamindpress.com/books/<slug>/" (recipe: memory project_book_trailers).
+4. Add data-short="<id>" to the card, re-run both scripts, commit + push, check the trailer on the book page and in the pop-up.
+
 ## Instructions for Claude Code
 At the end of every session, update this Current State section to reflect progress.
 

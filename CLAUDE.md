@@ -42,6 +42,9 @@ press. Keep copyright footer as "Pana Mind Press", never a personal name.
 ## Instructions for Claude Code
 At the end of every session, update this Current State section to reflect progress.
 
+## Current State (2026-12-12)
+- 14th book: Quinn Path, "A Pen Torch and a Surfboard: From Sumatra to the Sahara to the Footsteps of the Buddha" (travel memoir, creative nonfiction). Card after Until It's Right (#a-pen-torch-and-a-surfboard). Cover covers/a-pen-torch-and-a-surfboard.jpg (776x1200 from Dewi's 1600x2560 ebook cover). Payhip 4A3Sa $4.99, Books2Read DAXkvA (D2D 4550764). Amazon link TODO when the Kindle ASIN is live (KDP title A1ZI4G09T7G3II). Paperback via IngramSpark (CSS9930487), live after Q approves the proof.
+
 ## Current State (2026-12-11)
 - 13th book: Quinn Path, "Until It's Right: Six Weeks in Vietnam with My Father". Card after Dubbo. Payhip FoY4A $4.99, Books2Read qzKn8O. Amazon link TODO when the Kindle ASIN is live.
 - BOOK DETAIL POP-UP (Q asked for the Amazon description on click, "professional and compelling"): every card has an id (cover filename slug, e.g. #until-its-right), an "About this book" button, and a hidden `<div class="blurb">` holding the description (copied from the Payhip page, which matches Amazon; Payhip's "What you get"/Kindle lines removed). Clicking the cover, title or button opens `<dialog id="book-dialog">`: cover + price + buy on the left, line label, title, subtitle, byline, first paragraph as a large hook, the rest in body type, lines ending ":" as small labels, "• " lines as a list. Deep link: panamindpress.com/#<slug> opens that book; Back closes it. NEW BOOK = also add its blurb div (paste the Amazon description) or the pop-up is empty.

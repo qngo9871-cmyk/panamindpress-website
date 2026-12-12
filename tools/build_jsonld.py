@@ -18,7 +18,7 @@ def describe(blurb):
         if len(out) >= 160: break
     return out
 books = []
-for m in re.finditer(r'<article class="book" id="([^"]+)">(.*?)</article>', src, re.S):
+for m in re.finditer(r'<article class="book" id="([^"]+)"[^>]*>(.*?)</article>', src, re.S):
     slug, b = m.groups()
     price = re.search(r'buy-direct" href="([^"]+)"[^>]*>.*?\$([\d.]+)', b, re.S)
     by = re.search(r'class="byline">By <a href="([^"]+)"[^>]*>([^<]+)</a>', b)
@@ -27,7 +27,7 @@ for m in re.finditer(r'<article class="book" id="([^"]+)">(.*?)</article>', src,
         "@id": SITE + "#" + slug,
         "name": txt(grab(r"<h3>(.*?)</h3>", b)),
         "alternativeHeadline": txt(grab(r'<p class="sub">(.*?)</p>', b)),
-        "url": SITE + "#" + slug,
+        "url": SITE + "books/" + slug + "/",
         "image": SITE + grab(r'<img src="([^"]+)"', b),
         "description": describe(grab(r'<div class="blurb"[^>]*>(.*?)</div>', b)),
         "author": {"@type": "Person", "name": by.group(2).strip(), "url": by.group(1)} if by else None,

@@ -3,7 +3,7 @@ Preview text: Vietnam with a father, and thirteen years with a surfboard
 
 Hello,
 
-You may have noticed several new titles from us in a short space of time. They may look like they appeared all at once, but most of them have been quietly waiting in drafts for years. This winter there was finally time to finish them properly, so they are arriving close together.
+You may have noticed several new titles from us in a short space of time. They may look like they appeared all at once, but they are not really new. Most of them have been quietly waiting in drafts for decades, at the back of their authors' minds, and only now has there been time to finish them.
 
 Here are the two newest.
 

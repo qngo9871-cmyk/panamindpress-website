@@ -27,6 +27,7 @@ E={
 'night-as-path':'The Night As Path/Kindle/The-Night-as-Path-Kindle.epub',
 'the-recognition':'The Recognition/Final book files/With Amazon Review Request Version/Kindle/The-Recognition-Kindle.epub',
 'blood-and-leaves':'Blood & Leaves/Final book files/v9-with Amazon review request/Kindle/Blood--Leaves-Kindle.epub',
+'the-last-telegraph-pole':'The Last Telegraph Pole/The Last Telegraph Pole/Kindle/The-Last-Telegraph-Pole-Kindle.epub',
 }
 
 

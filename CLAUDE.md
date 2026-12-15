@@ -49,7 +49,7 @@ press. Keep copyright footer as "Pana Mind Press", never a personal name.
 At the end of every session, update this Current State section to reflect progress.
 
 ## Current State (2026-12-15)
-- LOGO (Q approved 12-15): new leaf-page mark in the masthead beside the name on every page (brand/mark.png, .brand .mark in css; book pages via tools/build_book_pages.py template), favicon brand/favicon.png + brand/apple-touch-icon.png. All logo versions: ~/Books Published/_Publisher Logos/Pana Mind Press (...)/. Old wordmark brand/pana-mind-press-logo.png still used by Payhip About + JSON-LD.
+- LOGO (Q approved 12-15): new leaf-page mark in the masthead beside the name on every page (brand/mark.png, .brand .mark in css; book pages via tools/build_book_pages.py template), favicon brand/favicon.png + brand/apple-touch-icon.png. All logo versions: ~/Books Published/_Publisher Logos/Pana Mind Press (...)/. brand/pana-mind-press-logo.png (JSON-LD Organization logo + Payhip About photo) is now the new stacked logo on paper, 800x800 (12-15); the old wordmark copy is in _Publisher Logos/.../old wordmark; brand/logo-source.html renders the OLD wordmark, don't regenerate from it.
 - Menu links (Q: too faint): nav.main now .8rem, weight 600, color --ink.
 
 ## Current State (2026-12-13)

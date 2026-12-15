@@ -99,14 +99,19 @@ PAGE = """<!DOCTYPE html>
 <script type="application/ld+json">
 {jsonld}
 </script>
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 </head>
 <body>
 
 <header class="masthead">
   <div class="wrap">
     <a class="brand" href="/">
+      <img class="mark" src="/brand/mark.png" alt="" width="68" height="64">
+      <span class="words">
       <span class="name">Pana Mind Press</span>
       <span class="kicker">Independent Publisher</span>
+      </span>
     </a>
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false">&#9776;</button>
     <nav class="main" aria-label="Primary">

@@ -48,6 +48,10 @@ press. Keep copyright footer as "Pana Mind Press", never a personal name.
 ## Instructions for Claude Code
 At the end of every session, update this Current State section to reflect progress.
 
+## Current State (2026-12-15)
+- LOGO (Q approved 12-15): new leaf-page mark in the masthead beside the name on every page (brand/mark.png, .brand .mark in css; book pages via tools/build_book_pages.py template), favicon brand/favicon.png + brand/apple-touch-icon.png. All logo versions: ~/Books Published/_Publisher Logos/Pana Mind Press (...)/. Old wordmark brand/pana-mind-press-logo.png still used by Payhip About + JSON-LD.
+- Menu links (Q: too faint): nav.main now .8rem, weight 600, color --ink.
+
 ## Current State (2026-12-13)
 - SITE IMPROVEMENTS (Q approved items 2-5 of the 12-13 review; Q says the Payhip prices below Kindle are correct, leave them):
   - TRAILERS: 10 book cards carry `data-short="<YouTube id>"`; the dialog's side column shows "Watch the trailer" with a 9:16 youtube-nocookie iframe, created on open and removed on close (stops playback). Cards with a trailer show "▶ About & trailer" (kept short so it never wraps on 390px phones and breaks row alignment). NEW SHORT = add data-short to its <article>. Ids are in ~/Projects/bookcovers/trailers/YOUTUBE_TODO.md.

@@ -50,6 +50,7 @@ At the end of every session, update this Current State section to reflect progre
 
 ## Current State (2026-12-17)
 - Between Sets REVISED EDITION (same ISBN, same title): card blurb replaced with the new store blurb; tools/build_excerpts.py points at ~/Books Published/Between Set Book/Revised Edition/Ebooks/Kindle/Between-Sets-Kindle.epub (excerpt = 'Introduction: One Minute'). Price $3.99 everywhere (Q 12-17). Rebuild also caught up 4 pages that missed the 12-15 Amazon paperback links.
+- The Night as Path REVISED EDITION (12-18, same ISBN/title/subtitle): card blurb = Version B store blurb (questions only); build_excerpts.py points at ~/Books Published/The Night As Path/Revised Edition/Ebooks/The Night as Path - .../Kindle/The-Night-as-Path-Kindle.epub; excerpt heading hand-fixed to 'Chapter 1: The Dream You Believed' (the builder joins the first subhead into it; re-fix after any rerun).
 
 ## Current State (2026-12-15)
 - LOGO (Q approved 12-15): new leaf-page mark in the masthead beside the name on every page (brand/mark.png, .brand .mark in css; book pages via tools/build_book_pages.py template), favicon brand/favicon.png + brand/apple-touch-icon.png. All logo versions: ~/Books Published/_Publisher Logos/Pana Mind Press (...)/. brand/pana-mind-press-logo.png (JSON-LD Organization logo + Payhip About photo) is now the new stacked logo on paper, 800x800 (12-15); the old wordmark copy is in _Publisher Logos/.../old wordmark; brand/logo-source.html renders the OLD wordmark, don't regenerate from it.

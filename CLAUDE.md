@@ -48,6 +48,10 @@ press. Keep copyright footer as "Pana Mind Press", never a personal name.
 ## Instructions for Claude Code
 At the end of every session, update this Current State section to reflect progress.
 
+## Current State (2026-12-20)
+- Learning to Pay Attention REVISED EDITION (same ISBN/title/subtitle): new cover (covers/learning-to-pay-attention.jpg, 776x1200 centre-crop of the new 1600x2560 Kindle cover: path across a misty lawn at sunrise), card blurb = new store blurb (questions only); build_excerpts.py points at ~/Books Published/Learning to pay attention/Revised Edition/Ebooks/Learning to Pay Attention - A Short Introduction to Meditation/Kindle/ (excerpt = 'Introduction: What This Book Is For'). Night as Path excerpt heading restored by hand after the rerun. Commit 58b6aea, verified live.
+- STILL TO DO for this book: Payhip 87ByN is still US$3.99 with the old file/cover (needs Q signed in to the main Payhip account): then set Payhip to US$4.99 and change the card button 'Buy the ebook · $3.99' -> $4.99, re-run build_book_pages.py + build_jsonld.py. Trailer Short P5FQvwl2MEI still shows the OLD cover.
+
 ## Current State (2026-12-17)
 - Between Sets REVISED EDITION (same ISBN, same title): card blurb replaced with the new store blurb; tools/build_excerpts.py points at ~/Books Published/Between Set Book/Revised Edition/Ebooks/Kindle/Between-Sets-Kindle.epub (excerpt = 'Introduction: One Minute'). Price $3.99 everywhere (Q 12-17). Rebuild also caught up 4 pages that missed the 12-15 Amazon paperback links.
 - The Night as Path REVISED EDITION (12-18, same ISBN/title/subtitle): card blurb = Version B store blurb (questions only); build_excerpts.py points at ~/Books Published/The Night As Path/Revised Edition/Ebooks/The Night as Path - .../Kindle/The-Night-as-Path-Kindle.epub; excerpt heading hand-fixed to 'Chapter 1: The Dream You Believed' (the builder joins the first subhead into it; re-fix after any rerun).

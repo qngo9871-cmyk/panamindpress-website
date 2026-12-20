@@ -16,7 +16,7 @@ E={
 'forty-three-days':'Forty Three Days Of Fire - A Journey Into The Hidden Universe/Kindle_v2/Forty-Three-Days-Of-Fire-Kindle.epub',
 'between-sets':'Between Set Book/Revised Edition/Ebooks/Kindle/Between-Sets-Kindle.epub',
 'learning-to-pay-attention':'Learning to pay attention/Revised Edition/Ebooks/Learning to Pay Attention - A Short Introduction to Meditation/Kindle/Learning-to-Pay-Attention-Kindle.epub',
-'morning-coffee':'Morning Coffee /Morning Coffee_Revised Edition/With Amazon Review Request Version/Kindle/Morning-Coffee-Kindle.epub',
+'morning-coffee':'Morning Coffee /Revised Edition 2026/Ebooks/Morning Coffee - A Simple Daily Practice for Difficult Feelings/Kindle/Morning-Coffee-Kindle.epub',
 'notes-from-the-cushion':'Notes From The Cushion /Kindle/Notes-from-the-Cushion-and-the-Kitchen-Table-Kindle.epub',
 'one-bag-to-burma':"One Bag To Burma/One Bag to Burma - A Traveller's Tale of Monks, Monasteries and an Unlikely Friendship/Kindle/One-Bag-to-Burma-Kindle.epub",
 'can-you-do-dubbo-monday':"Can You Do Dubbo Monday/Can You Do Dubbo Monday - An Optometrist's Travels Around Australia/Kindle/Can-You-Do-Dubbo-Monday-Kindle.epub",

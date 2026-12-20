@@ -48,6 +48,9 @@ press. Keep copyright footer as "Pana Mind Press", never a personal name.
 ## Instructions for Claude Code
 At the end of every session, update this Current State section to reflect progress.
 
+## Current State (2026-12-20, evening)
+- What You Carry to Bed (Quinn Path, 17th card, after Morning Coffee): card/page/excerpt/JSON-LD live; buy button = Payhip 7yPXU US$4.99; data-short VCvezt7YlyY; 'also' line has Books2Read WKjOnW only. TODO: add Amazon link when the Kindle ASIN (KDP A3GI4G2BGXG0SX) is live and Google Play link when GGKEY:LJDCJ4YW4GW is live, then rerun build_book_pages.py + build_jsonld.py.
+
 ## Current State (2026-12-20, later)
 - Morning Coffee REVISED EDITION (same ISBN/title; NEW subtitle 'A Simple Daily Practice for Difficult Feelings'): cover covers/morning-coffee.jpg = 776x1200 centre-crop of Dewi's Revs_Morning_KINDLE_4.jpg; card + book page blurb = blurb-FINAL (questions only); formats line now 'Kindle $4.99 · Paperback' (hardcover retired, Q 12-20); build_excerpts.py -> Revised Edition 2026/Ebooks/.../Kindle epub, excerpt heading hand-set to 'Introduction: The Gap' (re-fix after any rerun, like Night as Path). Payhip ePg9v DONE 12-20: new Kindle epub (old 415 kb file deleted), Dewi cover only, new description (Kindle/EPUB notes kept), US$4.99; data-short still the OLD trailer meHtJQwFPac until the new Short is made.
 

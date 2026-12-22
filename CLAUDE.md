@@ -48,6 +48,10 @@ press. Keep copyright footer as "Pana Mind Press", never a personal name.
 ## Instructions for Claude Code
 At the end of every session, update this Current State section to reflect progress.
 
+## Current State (2026-12-22)
+- Where Your Eyes Go (Quinn Path, Mindfulness Where You Are #1, 18th card, after What You Carry to Bed): card/page/excerpt/JSON-LD live; Payhip qUB6O US$4.99; data-short jt8ChL6_scM; 'also' line = Books2Read xgEdKD + 'Amazon Kindle: coming soon'. TODO: Google Play link once GGKEY:9XZUY2FGUH9 is live; Amazon Kindle link after KDP (27 Dec reset); paperback price on the formats line once Ingram is set.
+- FIXED 12-22: build_book_pages.py's heading regex could run past the end of a card, which had linked the Meditation Anchor + Way of Insight app headings to the 43 Days page. It now stays inside one <article>.
+
 ## Current State (2026-12-20, evening)
 - What You Carry to Bed (Quinn Path, 17th card, after Morning Coffee): card/page/excerpt/JSON-LD live; buy button = Payhip 7yPXU US$4.99; data-short VCvezt7YlyY; 'also' line has Books2Read WKjOnW only. TODO: add Amazon link when the Kindle ASIN (KDP A3GI4G2BGXG0SX) is live and Google Play link when GGKEY:LJDCJ4YW4GW is live, then rerun build_book_pages.py + build_jsonld.py.
 

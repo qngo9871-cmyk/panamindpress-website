@@ -256,7 +256,7 @@ def build():
         + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)
         + "</urlset>\n")
     # catalogue titles link to their pages (crawlable; the pop-up JS still opens on click)
-    new = re.sub(r'(<article class="book" id="([^"]+)"[^>]*>.*?)<h3>(?!<a)(.*?)</h3>',
+    new = re.sub(r'(<article class="book" id="([^"]+)"[^>]*>(?:(?!</article>).)*?)<h3>(?!<a)(.*?)</h3>',
                  lambda m: f'{m.group(1)}<h3><a href="books/{m.group(2)}/">{m.group(3)}</a></h3>', src, flags=re.S)
     if new != src:
         (ROOT / "index.html").write_text(new)

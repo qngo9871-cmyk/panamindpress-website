@@ -48,6 +48,9 @@ press. Keep copyright footer as "Pana Mind Press", never a personal name.
 ## Instructions for Claude Code
 At the end of every session, update this Current State section to reflect progress.
 
+## Current State (2026-12-23)
+- AUDIOBOOKS (Theo Silk digital voice, US$9.99, Q 12-23): What You Carry to Bed Payhip y10wh, Learning to Pay Attention OzyiM, Where Your Eyes Go idAOU. Each card has 'Audiobook $9.99' on the formats line and a second <p class="also"> 'Audiobook (N min, digital voice): buy the MP3 audiobook' line (build_book_pages.py copies every also line). Add Google Play / Spotify / ElevenReader links to that same line as each goes live.
+
 ## Current State (2026-12-22)
 - Where Your Eyes Go (Quinn Path, Mindfulness Where You Are #1, 18th card, after What You Carry to Bed): card/page/excerpt/JSON-LD live; Payhip qUB6O US$4.99; data-short jt8ChL6_scM; 'also' line = Books2Read xgEdKD + 'Amazon Kindle: coming soon'. TODO: Google Play link once GGKEY:9XZUY2FGUH9 is live; Amazon Kindle link after KDP (27 Dec reset); paperback price on the formats line once Ingram is set.
 - FIXED 12-22: build_book_pages.py's heading regex could run past the end of a card, which had linked the Meditation Anchor + Way of Insight app headings to the 43 Days page. It now stays inside one <article>.

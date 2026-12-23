@@ -55,6 +55,7 @@ def parse():
         slug, attrs, b = m.group(2), m.group(3), m.group(4)
         by = re.search(r'class="byline">By <a href="([^"]+)"[^>]*>([^<]+)</a>', b)
         buy = re.search(r'class="buy buy-direct" href="([^"]+)"[^>]*>(.*?)</a>', b, re.S)
+        aud = re.search(r'class="buy buy-direct buy-audio" href="([^"]+)"[^>]*>(.*?)</a>', b, re.S)
         books.append({
             "slug": slug, "line": line,
             "short": grab(r'data-short="([^"]+)"', attrs),
@@ -63,6 +64,8 @@ def parse():
             "author": by.group(2).strip() if by else "", "author_url": by.group(1) if by else "",
             "cover": grab(r'<img src="([^"]+)"', b), "cover_alt": grab(r'<img src="[^"]+" alt="([^"]*)"', b),
             "formats": grab(r'<p class="formats">(.*?)</p>', b).strip(),
+            "audio": (f'<div class="bp-audio"><a class="bp-buy" href="{aud.group(1)}" target="_blank" rel="noopener">{aud.group(2).strip()}</a>'
+                      '<p class="bp-note">Instant MP3 download &middot; plays on any phone or computer</p></div>') if aud else "",
             "buy_href": buy.group(1) if buy else "", "buy_label": buy.group(2).strip() if buy else "",
             "also": re.findall(r'<p class="also">(.*?)</p>', b, re.S),
             "blurb": grab(r'<div class="blurb"[^>]*>(.*?)</div>', b),
@@ -132,6 +135,7 @@ PAGE = """<!DOCTYPE html>
         <p class="bp-formats">{formats}</p>
         <a class="bp-buy" href="{buy_href}" target="_blank" rel="noopener">{buy_label}</a>
         <p class="bp-note">Instant EPUB download &middot; works on Kindle, Apple Books, Kobo &amp; all e-readers</p>
+        {audio}
         <div class="bp-also">{also}</div>
         {trailer}
       </aside>
@@ -236,7 +240,7 @@ def build():
             jsonld=jsonld, line=b["line"], line_name=LINE_NAMES[b["line"]],
             line_name_lower=LINE_NAMES[b["line"]].lower() if b["line"] != "bs" else "Buddhist studies",
             slug=b["slug"], formats=b["formats"], buy_href=b["buy_href"], buy_label=b["buy_label"],
-            also="".join(f"<p>{fix_links(p)}</p>" for p in b["also"]), trailer=trailer,
+            audio=b["audio"], also="".join(f"<p>{fix_links(p)}</p>" for p in b["also"]), trailer=trailer,
             title_html=b["title_html"], sub_html=b["sub_html"], blurb=fix_links(b["blurb"]),
             sample=sample, excerpt=excerpt, more=more)
         d = out_dir / b["slug"]

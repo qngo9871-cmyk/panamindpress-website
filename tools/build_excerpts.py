@@ -21,6 +21,7 @@ E={
 'where-your-eyes-go':'Where Your Eyes Go/Ebooks/Where Your Eyes Go - Mindfulness for a Phone-Tired Mind/Kindle/Where-Your-Eyes-Go-Kindle.epub',
 'next-please':'Next, Please/Ebooks/Next, Please - How to Stay Calm When You Deal with People All Day/Kindle/Next-Please-Kindle.epub',
 'the-trip-you-dont-remember':"The Trip You Don't Remember/Ebooks/The Trip You Don't Remember - Mindfulness for Driving/Kindle/The-Trip-You-Dont-Remember-Kindle.epub",
+'the-walk-you-already-take':'The Walk You Already Take/Ebooks/The Walk You Already Take - Mindfulness for Walking/Kindle/The-Walk-You-Already-Take-Kindle.epub',
 'notes-from-the-cushion':'Notes From The Cushion /Kindle/Notes-from-the-Cushion-and-the-Kitchen-Table-Kindle.epub',
 'one-bag-to-burma':"One Bag To Burma/One Bag to Burma - A Traveller's Tale of Monks, Monasteries and an Unlikely Friendship/Kindle/One-Bag-to-Burma-Kindle.epub",
 'can-you-do-dubbo-monday':"Can You Do Dubbo Monday/Can You Do Dubbo Monday - An Optometrist's Travels Around Australia/Kindle/Can-You-Do-Dubbo-Monday-Kindle.epub",

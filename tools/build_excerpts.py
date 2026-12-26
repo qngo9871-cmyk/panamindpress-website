@@ -19,6 +19,7 @@ E={
 'morning-coffee':'Morning Coffee /Revised Edition 2026/Ebooks/Morning Coffee - A Simple Daily Practice for Difficult Feelings/Kindle/Morning-Coffee-Kindle.epub',
 'what-you-carry-to-bed':'What You Carry to Bed/Ebooks/What You Carry to Bed - Mindfulness for a Racing Mind and Better Sleep/Kindle/What-You-Carry-to-Bed-Kindle.epub',
 'where-your-eyes-go':'Where Your Eyes Go/Ebooks/Where Your Eyes Go - Mindfulness for a Phone-Tired Mind/Kindle/Where-Your-Eyes-Go-Kindle.epub',
+'next-please':'Next, Please/Ebooks/Next, Please - How to Stay Calm When You Deal with People All Day/Kindle/Next-Please-Kindle.epub',
 'the-trip-you-dont-remember':"The Trip You Don't Remember/Ebooks/The Trip You Don't Remember - Mindfulness for Driving/Kindle/The-Trip-You-Dont-Remember-Kindle.epub",
 'notes-from-the-cushion':'Notes From The Cushion /Kindle/Notes-from-the-Cushion-and-the-Kitchen-Table-Kindle.epub',
 'one-bag-to-burma':"One Bag To Burma/One Bag to Burma - A Traveller's Tale of Monks, Monasteries and an Unlikely Friendship/Kindle/One-Bag-to-Burma-Kindle.epub",

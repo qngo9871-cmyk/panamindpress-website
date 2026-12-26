@@ -48,6 +48,9 @@ press. Keep copyright footer as "Pana Mind Press", never a personal name.
 ## Instructions for Claude Code
 At the end of every session, update this Current State section to reflect progress.
 
+## Current State (2026-12-26)
+- Table Fourteen (Sage Kane, Tom Lam #2, after The Last Telegraph Pole) + The Trip You Don't Remember (Quinn Path, MWYA #3, after Where Your Eyes Go): cards/pages/excerpts/JSON-LD live (110368a). Payhip iAXrN / sfhtA US$4.99; Books2Read Zwxywl / qzKlzO; 'Amazon Kindle: coming soon'. TODO: Google Play links once GGKEY:2RLRFBNWPSC / GGKEY:2UNN9LTJPWS are live; Amazon after KDP (27 Dec+); data-short once the Shorts are up; paperback price once Ingram is set. Trip excerpt heading hand-set to 'INTRODUCTION: THE SAME ROAD TWICE' (builder appends the 'At the wheel' subhead; re-fix after any rerun, and after a rerun restore morning-coffee, night-as-path, what-you-carry-to-bed, where-your-eyes-go excerpts with git checkout).
+
 ## Current State (2026-12-23)
 - AUDIOBOOKS (Theo Silk digital voice, US$9.99, Q 12-23): What You Carry to Bed Payhip y10wh, Learning to Pay Attention OzyiM, Where Your Eyes Go idAOU. Each card has 'Audiobook $9.99' on the formats line and a second <p class="also"> 'Audiobook (N min, digital voice): buy the MP3 audiobook' line (build_book_pages.py copies every also line). Add Google Play / Spotify / ElevenReader links to that same line as each goes live.
 

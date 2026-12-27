@@ -22,6 +22,8 @@ E={
 'next-please':'Next, Please/Ebooks/Next, Please - How to Stay Calm When You Deal with People All Day/Kindle/Next-Please-Kindle.epub',
 'the-trip-you-dont-remember':"The Trip You Don't Remember/Ebooks/The Trip You Don't Remember - Mindfulness for Driving/Kindle/The-Trip-You-Dont-Remember-Kindle.epub",
 'the-walk-you-already-take':'The Walk You Already Take/Ebooks/The Walk You Already Take - Mindfulness for Walking/Kindle/The-Walk-You-Already-Take-Kindle.epub',
+'the-meal-you-dont-taste':"The Meal You Don't Taste/Ebooks/The Meal You Don't Taste - Mindfulness for Cooking & Eating/Kindle/The-Meal-You-Dont-Taste-Kindle.epub",
+'the-conversation-you-dont-hear':"The Conversation You Don't Hear/Ebooks/The Conversation You Don't Hear - Mindfulness for Listening/Kindle/The-Conversation-You-Dont-Hear-Kindle.epub",
 'notes-from-the-cushion':'Notes From The Cushion /Kindle/Notes-from-the-Cushion-and-the-Kitchen-Table-Kindle.epub',
 'one-bag-to-burma':"One Bag To Burma/One Bag to Burma - A Traveller's Tale of Monks, Monasteries and an Unlikely Friendship/Kindle/One-Bag-to-Burma-Kindle.epub",
 'can-you-do-dubbo-monday':"Can You Do Dubbo Monday/Can You Do Dubbo Monday - An Optometrist's Travels Around Australia/Kindle/Can-You-Do-Dubbo-Monday-Kindle.epub",

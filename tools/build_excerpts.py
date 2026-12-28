@@ -24,6 +24,8 @@ E={
 'the-walk-you-already-take':'The Walk You Already Take/Ebooks/The Walk You Already Take - Mindfulness for Walking/Kindle/The-Walk-You-Already-Take-Kindle.epub',
 'the-meal-you-dont-taste':"The Meal You Don't Taste/Ebooks/The Meal You Don't Taste - Mindfulness for Cooking & Eating/Kindle/The-Meal-You-Dont-Taste-Kindle.epub",
 'the-conversation-you-dont-hear':"The Conversation You Don't Hear/Ebooks/The Conversation You Don't Hear - Mindfulness for Listening/Kindle/The-Conversation-You-Dont-Hear-Kindle.epub",
+'the-punch-you-dont-see':"The Punch You Don't See/Ebooks/The Punch You Don't See - Mindfulness for Martial Arts/Kindle/The-Punch-You-Dont-See-Kindle.epub",
+'running-with-a-free-mind':"Running with a Free Mind/Ebooks/Running with a Free Mind - Mindfulness for Running/Kindle/Running-with-a-Free-Mind-Kindle.epub",
 'notes-from-the-cushion':'Notes From The Cushion /Kindle/Notes-from-the-Cushion-and-the-Kitchen-Table-Kindle.epub',
 'one-bag-to-burma':"One Bag To Burma/One Bag to Burma - A Traveller's Tale of Monks, Monasteries and an Unlikely Friendship/Kindle/One-Bag-to-Burma-Kindle.epub",
 'can-you-do-dubbo-monday':"Can You Do Dubbo Monday/Can You Do Dubbo Monday - An Optometrist's Travels Around Australia/Kindle/Can-You-Do-Dubbo-Monday-Kindle.epub",

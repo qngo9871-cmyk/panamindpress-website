@@ -32,6 +32,7 @@ E={
 'until-its-right':"Until It's Right/Until It's Right - Six Weeks in Vietnam with My Father/Kindle/Until-Its-Right-Kindle.epub",
 'a-pen-torch-and-a-surfboard':'A Pen Torch and a Surfboard/A Pen Torch and a Surfboard - From Sumatra to the Sahara to the Footsteps of the Buddha/Kindle/A-Pen-Torch-and-a-Surfboard-Kindle.epub',
 'way-of-insight':'Way of Insight Book/Kindle/Way-of-Insight-Kindle.epub',
+'buddhism-come-and-see':'Buddhism Come and See/Buddhism- Come and See - A Beginner’s Guide to the Buddha’s Teaching, the Traditions, and the Practice/Kindle/Buddhism-Come-and-See-Kindle.epub',
 'dreaming-mind':'The Dreaming Mind book/Published_Dreaming Mind final files/Kindle/The-Dreaming-Mind-Kindle.epub',
 'night-as-path':'The Night As Path/Revised Edition/Ebooks Tibetan Dream Yoga/Tibetan Dream Yoga and Lucid Dreaming - A Thousand-Year-Old Buddhist Practice and How to Begin/Kindle/Tibetan-Dream-Yoga-and-Lucid-Dreaming-Kindle.epub',
 'the-recognition':'The Recognition/Final book files/With Amazon Review Request Version/Kindle/The-Recognition-Kindle.epub',
